@@ -859,7 +859,7 @@ function Home() {
                     </Link>
                 </section>
 
-                {upcomingFestival && !homeDeepLinks.length && (
+                {/* {upcomingFestival && !homeDeepLinks.length && (
                     <section className="mb-5">
                         <Link
                             to={upcomingFestival.kathaId ? `/vrat-katha/${upcomingFestival.kathaId}` : "/hindi-calendar"}
@@ -886,7 +886,7 @@ function Home() {
                             </div>
                         </Link>
                     </section>
-                )}
+                )} */}
 
                 {homeDeepLinks.length > 0 && (
                     <section className="mb-5">
