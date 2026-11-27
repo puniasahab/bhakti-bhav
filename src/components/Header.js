@@ -7,7 +7,7 @@ import logo from "../assets/img/logo.png";
 import backBtn from "../assets/img/back_icon.svg";
 import { Bell, Check, ChevronLeft, CircleUserRound, Download, Eye, Globe2, Heart, IndianRupee, LogOut, Menu, MoreVertical, Pencil, ReceiptText, Search } from "lucide-react";
 import { LanguageContext } from "../contexts/LanguageContext";
-import { getTokenFromLS, removeMobileNoFromLS, removeSubscriptionStatusFromLS, removeTokenFromLS, formatNumber, removeUserName, removeUserIdFromLS, getMobileNoFromLS } from "../commonFunctions";
+import { getTokenFromLS, getIsLoggedIn, removeMobileNoFromLS, removeSubscriptionStatusFromLS, removeTokenFromLS, formatNumber, removeUserName, removeUserIdFromLS, getMobileNoFromLS } from "../commonFunctions";
 import useGA4Tracker from "../hooks/useGA4Tracker";
 import { GA4Events } from "../utils/ga4Events.enum";
 import useGA4BaseParams from "../hooks/useGA4BaseParams";
@@ -89,6 +89,10 @@ function Header({
     }
 
     const handleProfileNavigation = () => {
+        if (isHomePage && !getIsLoggedIn()) {
+            navigate("/login");
+            return;
+        }
         const route = getProfileOrLoginRoute();
         navigate(route);
     }
