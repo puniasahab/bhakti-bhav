@@ -116,16 +116,22 @@ function JaapMalaDetail() {
           onSlideChange={(swiper) => setCurrentIndex(swiper.activeIndex + 1)}
         >
           {detail?.names &&
-            detail.names.map((item, index) => (
+            detail.names.map((item, index) => {
+              const nameHi = item?.name?.hi?.trim() || "";
+              const nameEn = item?.name?.en?.trim() || "";
+              // English name may be empty in the API; fall back to the Hindi name in English mode
+              const showHiName = language === 'hinglish' || language === 'hi' || (language === 'en' && !nameEn);
+              const showEnName = (language === 'hinglish' || language === 'en') && !!nameEn;
+              return (
               <SwiperSlide key={item.id || index}>
                 <div className="flex flex-col items-center justify-center px-4">
                   <div
                     className="relative w-[95%] max-w-md px-6 py-[150px] text-center jaapmala_bg" >
-                    {(language === 'hinglish' || language === 'hi') && <p className="text-[20px] font-bold text-red-900 mb-2">
-                      {item.name.hi}
+                    {showHiName && <p className="text-[20px] font-bold text-red-900 mb-2">
+                      {nameHi}
                     </p>}
-                    {(language === 'hinglish' || language === 'en') && <p className="text-[20px] font-bold text-red-900 mb-2 font-eng">
-                      {item.name.en}
+                    {showEnName && <p className="text-[20px] font-bold text-red-900 mb-2 font-eng">
+                      {nameEn}
                     </p>}
                   </div>
 
@@ -140,7 +146,8 @@ function JaapMalaDetail() {
                   </div>
                 </div>
               </SwiperSlide>
-            ))}
+              );
+            })}
         </Swiper>
 
         <div
