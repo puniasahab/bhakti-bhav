@@ -8,6 +8,7 @@ import useGA4Tracker from "../hooks/useGA4Tracker";
 import { GA4Events } from "../utils/ga4Events.enum";
 import { trackCustomEvent } from "../utils/metaPixel";
 import { PIXEL_STANDARD_EVENTS } from "../utils/pixelEvents";
+import { trackLogout } from "../services/analyticsService";
 import "./ProfileLayout.css";
 
 export default function ProfileLayout({ title, children }) {
@@ -45,6 +46,7 @@ export function ProfileSettingsMenu() {
   const logout = () => {
     trackCustomEvent(PIXEL_STANDARD_EVENTS.LOGOUT, { message: "Logout button Clicked", mobileNumber: getMobileNoFromLS() });
     trackEvent(GA4Events.logout_clicked, { event_label: "logout_clicked_from_header_on_edit_profile_screen" });
+    trackLogout(); // must run before userId/token are cleared
     removeTokenFromLS();
     removeUserName();
     removeUserIdFromLS();

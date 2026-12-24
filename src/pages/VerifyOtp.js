@@ -9,6 +9,7 @@ import { PIXEL_STANDARD_EVENTS } from "../utils/pixelEvents";
 import { trackCustomEvent } from "../utils/metaPixel";
 import { trackCustom } from "react-facebook-pixel";
 import { getUserIdFromLS, setUserIdInLS, setIsLoggedIn } from "../commonFunctions";
+import { trackLoginFailed, trackLoginSuccess } from "../services/analyticsService";
 
 function VerifyOtp() {
     const location = useLocation();
@@ -133,6 +134,7 @@ function VerifyOtp() {
 
             if (res.status === 400) {
                 trackCustomEvent(PIXEL_STANDARD_EVENTS.LOGIN_FAILED, {message: data.message || "OTP verification failed"});
+                trackLoginFailed("india", data.message || "OTP verification failed", "verify_otp");
                 alert(data.message || "OTP verification failed");
                 return;
             }
@@ -141,6 +143,8 @@ function VerifyOtp() {
                 trackCustomEvent(PIXEL_STANDARD_EVENTS.LOGIN_SUCCESSFUL, { message: `Login Successful for Mobile Number: ${getMobileNoFromLS()}` })
                 setTokenInLS(data.token);
                 setIsLoggedIn();
+                if (data?.userId || data?.user?._id) setUserIdInLS(data.userId || data.user._id);
+                trackLoginSuccess("india", { loginSource });
                 // Redirect based on which home flow triggered the login
                 if (loginSource === "home-v1" || loginSource === "app-events1-payment") {
                     sessionStorage.removeItem("loginSource");
@@ -152,6 +156,7 @@ function VerifyOtp() {
         } catch (error) {
             console.error("Verify API Error:", error);
             trackCustomEvent(PIXEL_STANDARD_EVENTS.LOGIN_FAILED, {message: error?.message});
+            trackLoginFailed("india", error?.message || "network_error", "verify_otp");
             alert("Network error occurred. Please try again.");
         } finally {
             setLoading(false);

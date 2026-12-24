@@ -1,3 +1,5 @@
+import { mirrorGaEvent } from "../services/analyticsService";
+
 const GA_ID_PRIMARY = process.env.REACT_APP_GA_ID_PRIMARY;
 const GA_ID_SECONDARY = process.env.REACT_APP_GA_ID_SECONDARY;
 const EVENT_DEDUPE_WINDOW_MS = 1000;
@@ -35,10 +37,12 @@ const shouldTrackEvent = (event, params = {}) => {
 export const trackEvent = (event, params = {}) => {
   if (!shouldTrackEvent(event, params)) return;
   gtag("event", event, params);
+  mirrorGaEvent(event, params); // also send to Bhakti Bhav backend as <PascalCase>Web
 };
 
 export const trackGA4Event = (event, params) => {
     if (!shouldTrackEvent(event, params)) return;
+    mirrorGaEvent(event, params); // also send to Bhakti Bhav backend as <PascalCase>Web
 
     queueMicrotask(() => {
     if (typeof window === "undefined" || !window.gtag) {

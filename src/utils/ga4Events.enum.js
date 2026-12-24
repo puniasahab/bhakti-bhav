@@ -175,6 +175,12 @@ export const GA4Events = {
     landingpage3_upi_choosed            : "landingpage3_upi_choosed",
     landingpage3_payment_done           : "landingpage3_payment_done",
 
+    // ─── LANDING PAGE 4 (₹1 Trial - Devotional Showcase) ───────────
+    landingpage4_number_input           : "landingpage4_number_input",
+    landingpage4_otp_verification       : "landingpage4_otp_verification",
+    landingpage4_upi_choosed            : "landingpage4_upi_choosed",
+    landingpage4_payment_done           : "landingpage4_payment_done",
+
     // ─── ERRORS & EDGE CASES ──────────────────────────────────────
     network_error                       : "network_error",
     audio_load_error                    : "audio_load_error",

@@ -4,8 +4,10 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import { initPixel } from './utils/metaPixel';
 import { HelmetProvider } from 'react-helmet-async';
+import { initAnalytics } from './services/analyticsService';
 
 initPixel();
+initAnalytics();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

@@ -5,6 +5,7 @@ import { homePageAPis } from "../api";
 import { LanguageContext } from "../contexts/LanguageContext";
 import { getSubscriptionStatusFromLS, getTokenFromLS } from "../commonFunctions";
 import { getSearchDestination, getSearchGroups, getSearchTitle } from "../utils/searchResults";
+import { trackSearchPerformed, trackSearchResultClicked } from "../services/analyticsService";
 import "./Search.css";
 
 function ResultImage({ src, title }) {
@@ -51,6 +52,7 @@ export default function SearchPage() {
         if (controller.signal.aborted) return;
         const groups = getSearchGroups(response);
         setResult({ status: "success", groups, term, language });
+        trackSearchPerformed(term, groups.reduce((count, group) => count + group.items.length, 0));
       } catch (error) {
         if (!controller.signal.aborted) {
           setResult({ status: "error", groups: [], term, language });
@@ -160,7 +162,11 @@ export default function SearchPage() {
                     {locked && <><span className="search-card-shade" /><span className="search-lock"><LockKeyhole size={17} aria-hidden="true" /></span></>}
                   </>
                 );
-                const props = { className: "search-card", "aria-label": `${title || group.title}${locked ? " (subscription required)" : ""}` };
+                const props = {
+                  className: "search-card",
+                  "aria-label": `${title || group.title}${locked ? " (subscription required)" : ""}`,
+                  onClick: () => trackSearchResultClicked({ module: group.key, contentId: item.id || item._id, title, query: term }),
+                };
                 return external ? (
                   <a key={item.id || item._id} {...props} href={destination} target="_blank" rel="noopener noreferrer">{content}</a>
                 ) : destination ? (

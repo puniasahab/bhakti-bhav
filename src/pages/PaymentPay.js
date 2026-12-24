@@ -11,6 +11,7 @@ import {
 } from "../commonFunctions";
 import { trackCustomEvent } from "../utils/metaPixel";
 import { PIXEL_STANDARD_EVENTS } from "../utils/pixelEvents";
+import { trackPaymentFailed, trackPaymentSuccess } from "../services/analyticsService";
 
 const APPSFLYER_URL =
   process.env.REACT_APP_APPSFLYER_URL ||
@@ -141,6 +142,7 @@ export default function PaymentPay() {
               status: nextStatus,
               mobileNumber: getMobileNoFromLS(),
             });
+            trackPaymentSuccess({ productId: "subscription", currency: "INR", transactionId: subscriptionId, status: nextStatus, screen: "Subscription" });
             setChecking(false);
             setMessage("Your Bhakti Bhav Plus subscription is active.");
             return;
@@ -153,6 +155,7 @@ export default function PaymentPay() {
               status: nextStatus,
               mobileNumber: getMobileNoFromLS(),
             });
+            trackPaymentFailed({ productId: "subscription", reason: nextStatus, transactionId: subscriptionId, screen: "Subscription" });
             setChecking(false);
             setMessage("Payment was not confirmed. Please try again.");
             return;
@@ -178,6 +181,7 @@ export default function PaymentPay() {
               status: "ACTIVE",
               mobileNumber: getMobileNoFromLS(),
             });
+            trackPaymentSuccess({ productId: "subscription", currency: "INR", transactionId: subscriptionId, status: "ACTIVE", screen: "Subscription" });
             setChecking(false);
             setMessage("Your Bhakti Bhav Plus subscription is active.");
             return;

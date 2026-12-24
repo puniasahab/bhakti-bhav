@@ -8,6 +8,7 @@ import { GA4Events } from "../utils/ga4Events.enum";
 import { trackCustomEvent } from "../utils/metaPixel";
 import { PIXEL_STANDARD_EVENTS } from "../utils/pixelEvents";
 import { getMobileNoFromLS } from "../commonFunctions";
+import { trackPaymentFailed, trackPaymentSuccess } from "../services/analyticsService";
 
 export default function PaymentComplete() {
   const navigate = useNavigate();
@@ -48,11 +49,13 @@ export default function PaymentComplete() {
     if (!isSuccess) {
       trackEvent(GA4Events.subscription_payment_failed, { event_label: "subscription_failed_screen_viewed_from_payment_complete_screen" });
       trackCustomEvent(PIXEL_STANDARD_EVENTS.PAYMENT_FAILED, { orderId, orderStatus, mobileNo: getMobileNoFromLS() });
+      trackPaymentFailed({ productId: stateData.planId || "subscription", reason: orderStatus, transactionId: orderId || undefined, screen: "Subscription" });
       return;
     }
 
     trackEvent(GA4Events.subscription_payment_success, { event_label: "subscription_success_screen_viewed_from_payment_complete_screen" });
     trackCustomEvent(PIXEL_STANDARD_EVENTS.PAYMENT_SUCCESSFUL, { orderId, mobileNo: getMobileNoFromLS() });
+    trackPaymentSuccess({ productId: stateData.planId || "subscription", amount: stateData.amount, currency: "INR", transactionId: orderId || undefined, screen: "Subscription" });
     const interval = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {

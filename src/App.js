@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from 'react-helmet-async'
 import { pageView } from './utils/metaPixel';
+import { trackRouteChange } from './services/analyticsService';
 
 // ── Firebase debug mode ───────────────────────────────────────────────────
 // Set debug_mode = "true" in localStorage to enable Firebase DebugView.
@@ -71,6 +72,7 @@ import GuruJiDetail from "./pages/GuruJiDetail";
 import LandingPage from "./pages/LandingPage";
 import LandingPage2 from "./pages/LandingPage2";
 import LandingPage3 from "./pages/LandingPage3";
+import LandingPage4 from "./pages/LandingPage4";
 
 
 // Wrapper that marks the login flow source when /home-v1 is accessed
@@ -138,6 +140,7 @@ function App() {
 
     useEffect(() => {
       pageView(); // Fires on every route change
+      trackRouteChange(location.pathname); // ScreenViewedWeb for the screen being left
     }, [location.pathname]);
 
     return null;
@@ -225,6 +228,10 @@ function App() {
                     <Route path="/landing-page-3" element={<LandingPage3 />} />
                     <Route path="/landingpage3" element={<LandingPage3 />} />
                     <Route path="/lp3" element={<LandingPage3 />} />
+                    <Route path="/landing-page4" element={<LandingPage4 />} />
+                    <Route path="/landing-page-4" element={<LandingPage4 />} />
+                    <Route path="/landingpage4" element={<LandingPage4 />} />
+                    <Route path="/lp4" element={<LandingPage4 />} />
                     <Route path="/game_events" element={<GameEvents />} />
                     <Route path="/game-events" element={<GameEvents />} />
                   </Routes>
