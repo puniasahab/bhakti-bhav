@@ -186,7 +186,9 @@ test("persists offer timer in localStorage, shows decreased time on revisit, and
   });
 
   const savedEnd = Number(localStorage.getItem("lp4_offer_ends_at"));
-  expect(savedEnd).toBeGreaterThanOrEqual(startMs + 599000);
+  // Random window per visitor: 5:00 to 10:00
+  expect(savedEnd).toBeGreaterThanOrEqual(startMs + 300000);
+  expect(savedEnd).toBeLessThanOrEqual(Date.now() + 600000);
   expect(screen.getByText(/Offer ends in/i)).toBeInTheDocument();
   unmount();
 

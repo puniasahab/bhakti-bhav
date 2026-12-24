@@ -45,20 +45,19 @@ const SUBSCRIPTION_FAILURE_STATUSES = ["FAILED", "CANCELLED", "AUTHORIZATION_CAN
 const COUNTDOWN_SECONDS = 180;
 const SLIDE_AUTOPLAY_MS = 2800;
 const OFFER_TIMER_STORAGE_KEY = "lp4_offer_ends_at";
-const OFFER_WINDOW_SECONDS = 600; // 10 minutes; fixed & non-resetting outside local dev preview
-const OFFER_PREVIEW_MIN_SECONDS = 300; // 5:00 (dev preview only)
-const OFFER_PREVIEW_MAX_SECONDS = 600; // 10:00 (dev preview only)
+// Each new visitor gets a random offer window between 5:00 and 10:00. It is
+// stored per browser, so reloads don't reset it, and it hides at zero
+// (only the local dev server restarts it, for previewing).
+const OFFER_MIN_SECONDS = 300; // 5:00
+const OFFER_MAX_SECONDS = 600; // 10:00
 
 function canLoopPreviewTimer() {
   return process.env.NODE_ENV === "development" && !process.env.REACT_APP_LP4_OFFER_ENDS_AT;
 }
 
 function getOfferDurationSeconds() {
-  if (canLoopPreviewTimer()) {
-    const span = OFFER_PREVIEW_MAX_SECONDS - OFFER_PREVIEW_MIN_SECONDS + 1;
-    return OFFER_PREVIEW_MIN_SECONDS + Math.floor(Math.random() * span);
-  }
-  return OFFER_WINDOW_SECONDS;
+  const span = OFFER_MAX_SECONDS - OFFER_MIN_SECONDS + 1;
+  return OFFER_MIN_SECONDS + Math.floor(Math.random() * span);
 }
 
 function getOfferEndsAtMs() {
